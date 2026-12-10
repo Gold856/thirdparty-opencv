@@ -201,6 +201,9 @@ if (project.platform == "linux-arm64") {
                 }
             } else {
                 args = args + '-DBUILD_SHARED_LIBS=OFF'
+                if (project.platform.contains('windows')) {
+                    args = args + '-DOPENCV_EXTRA_FLAGS_DEBUG=/Z7'
+                }
             }
 
             if (buildType.contains('Debug')) {
